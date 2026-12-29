@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Apilada hamburguesería</title>
+<meta name="description" content="Hamburguesas a la plancha con pan de papa. Arma la tuya en 3D y haz tu pedido por WhatsApp.">
+<meta name="theme-color" content="#ffb51f">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path d='M3 14a13 11 0 0126 0z' fill='%23cf7526'/><path d='M2 16h28v3H2z' fill='%235fae2e'/><path d='M3 20h26v4H3z' fill='%234a1d0e'/><path d='M4 25h24a5 5 0 01-5 5H9a5 5 0 01-5-5z' fill='%23cf7526'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bowlby+One&family=Figtree:wght@400;600;800&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<header>
+  <a class="marca" href="#inicio">Apilada</a>
+  <nav aria-label="Secciones"><a href="#menu">Menú</a><a href="#armar">Arma la tuya</a><a href="#local">Local</a></nav>
+  <button class="ver-pedido" data-abrir>Pedido <b class="cuenta">0</b></button>
+</header>
+
+<main>
+<section id="inicio" class="viaje">
+  <div class="escenario">
+    <div class="rayos" aria-hidden="true"></div>
+    <canvas id="portada" aria-label="Hamburguesa en 3D que se separa en sus ingredientes al bajar por la página" role="img"></canvas>
+    <div class="intro">
+      <h1>Carne, cheddar y pan de papa</h1>
+      <p>Todo a la plancha, con pepinillos caseros y salsa propia.</p>
+      <p class="acciones"><a class="boton" href="#menu">Ver el menú</a><span id="estado"></span></p>
+      <p class="pista">Baja para desarmarla</p>
+    </div>
+    <ul id="etiquetas" aria-label="Ingredientes"></ul>
+    <div class="cierre"><h2>Ahora arma la tuya</h2><a class="boton" href="#armar">Elegir ingredientes</a></div>
+  </div>
+</section>
+
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<section id="menu" class="banda">
+  <h2>El menú</h2>
+  <div id="burgers" class="burgers"></div>
+  <div id="extras" class="extras"></div>
+</section>
+
+<section id="armar" class="banda armar">
+  <div class="taller">
+    <canvas id="taller" role="img" aria-label="Vista en 3D de tu hamburguesa"></canvas>
+    <p>Arrastra para girarla</p>
+  </div>
+  <div class="panel">
+    <h2>Arma la tuya</h2>
+    <p>Suma o quita ingredientes y mira cómo queda. El pan de papa va incluido.</p>
+    <ul id="ingredientes"></ul>
+    <div class="total"><output id="totalArmado"></output><button class="boton" id="agregarArmada">Agregar al pedido</button></div>
+  </div>
+</section>
+
+<section id="local" class="banda local">
+  <div><h2>Ven a comer o pide a tu casa</h2><p class="direccion" id="direccion"></p><p id="envio"></p>
+    <p class="acciones"><button class="boton" data-abrir>Hacer un pedido</button><a class="boton claro" id="mapa" target="_blank" rel="noopener" hidden>Cómo llegar</a></p></div>
+  <div><h3>Horarios</h3><dl id="horarios"></dl></div>
+</section>
+</main>
+<footer class="banda"><b class="marca">Apilada</b><span>Sitio de demostración. El negocio, la dirección y los precios son ficticios.</span></footer>
+
+<button class="flotante" data-abrir hidden><span class="resumen"></span><b>Ver pedido</b></button>
+
+<dialog id="pedido" aria-labelledby="tituloPedido">
+  <div class="cabeza"><h2 id="tituloPedido">Tu pedido</h2><button id="cerrar" aria-label="Cerrar">×</button></div>
+  <div id="vacio"><p>Todavía no agregaste nada.</p><a class="boton" href="#menu" id="irMenu">Ver el menú</a></div>
+  <form id="formulario">
+    <ul id="lineas"></ul>
+    <fieldset class="modo"><legend>¿Cómo lo quieres?</legend>
+      <label><input type="radio" name="modo" value="retiro" checked> <span>Retiro en el local</span></label>
+      <label><input type="radio" name="modo" value="envio"> <span>Envío a domicilio</span></label></fieldset>
+    <label for="nombre">Nombre<input id="nombre" name="nombre" autocomplete="given-name" required></label>
+    <label for="domicilio" id="campoDomicilio" hidden>Dirección<input id="domicilio" name="domicilio" autocomplete="street-address"></label>
+    <label for="notas">Aclaraciones (opcional)<textarea id="notas" name="notas" rows="2"></textarea></label>
+    <p class="suma"><span>Total</span><b id="total"></b></p>
+    <button class="boton">Enviar por WhatsApp</button>
+  </form>
+  <div id="vista" hidden><p>Así le llegaría el pedido al local. En esta demo no se envía nada.</p><pre id="mensaje"></pre><button class="boton" id="volver">Volver al pedido</button></div>
+</dialog>
+<p id="aviso" role="status"></p>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+<script src="datos.js"></script>
+<script src="escena.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
